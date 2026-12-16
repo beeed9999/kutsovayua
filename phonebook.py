@@ -41,4 +41,26 @@ while True:
         print('Контакт не найден. Укажите имя как в списке.')
         continue
 
- 
+    if choice == '4':
+        if input(f'Удалить {name}? (да/нет): ').strip().lower() != 'да':
+            continue
+        del contacts[name]
+    else:
+        new_name = name
+        if choice == '3':
+            new_name = input(f'Новое имя (Enter — оставить {name}): ').strip() or name
+            if new_name != name and new_name in contacts:
+                print('Такое имя уже есть.')
+                continue
+            phone = input(f'Новый телефон (Enter — оставить {contacts[name]}): ').strip()
+            phone = phone or contacts[name]
+            del contacts[name]
+        else:
+            phone = input('Телефон: ').strip()
+            if not phone:
+                print('Введите телефон.')
+                continue
+        contacts[new_name] = phone
+
+    file.write_text(json.dumps(contacts, ensure_ascii=False, indent=2), encoding='utf-8')
+    print('Сохранено.')
